@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DESTO VACATIONS | Explore The World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy: #071d3b;
+        --gold: #c49a45;
+        --light-gold: #e3c27d;
+        --cream: #faf8f3;
+        --text: #263246;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: white;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* TOP BAR */
+      .topbar {
+        background: var(--navy);
+        color: white;
+        padding: 9px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        gap: 15px;
+      }
+
+      /* HEADER */
+      header {
+        min-height: 120px;
+        padding: 10px 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+      }
+
+      .logo {
+        width: 230px;
+        height: 110px;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 27px;
+      }
+
+      nav a {
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--gold);
+      }
+
+      .nav-btn {
+        background: var(--navy);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 4px;
+      }
+
+      .nav-btn:hover {
+        background: var(--gold);
+        color: white;
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: none;
+        color: var(--navy);
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 650px;
+        background:
+          linear-gradient(90deg, rgba(3, 17, 39, 0.82), rgba(3, 17, 39, 0.28)),
+          url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=90");
+        background-position: center;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        padding: 80px 9%;
+        color: white;
+      }
+
+      .hero-content {
+        max-width: 720px;
+      }
+
+      .hero-tag {
+        color: var(--light-gold);
+        letter-spacing: 4px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(42px, 6vw, 75px);
+        line-height: 1.13;
+        margin-bottom: 23px;
+      }
+
+      .hero h1 span {
+        color: var(--light-gold);
+      }
+
+      .hero p {
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 570px;
+        color: #f1f1f1;
+        margin-bottom: 32px;
+      }
+
+      .primary-btn {
+        display: inline-block;
+        background: var(--gold);
+        color: white;
+        padding: 15px 29px;
+        border-radius: 3px;
+        font-weight: 700;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .primary-btn:hover {
+        background: white;
+        color: var(--navy);
+        transform: translateY(-3px);
+      }
+
+      .outline-btn {
+        display: inline-block;
+        border: 1px solid white;
+        color: white;
+        padding: 14px 27px;
+        margin-left: 12px;
+        border-radius: 3px;
+        font-weight: 600;
+      }
+
+      /* SEARCH BOX */
+      .search-section {
+        position: relative;
+        margin-top: -55px;
+        z-index: 5;
+        padding: 0 7%;
+      }
+
+      .search-box {
+        background: white;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.13);
+        padding: 27px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) auto;
+        gap: 15px;
+        border-radius: 5px;
+      }
+
+      .search-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 9px;
+      }
+
+      .search-field input,
+      .search-field select {
+        width: 100%;
+        padding: 13px 10px;
+        border: 1px solid #ddd;
+        outline: none;
+        border-radius: 3px;
+        background: white;
+      }
+
+      .search-field input:focus,
+      .search-field select:focus {
+        border-color: var(--gold);
+      }
+
+      .search-box button {
+        align-self: end;
+        height: 45px;
+        white-space: nowrap;
+      }
+
+      /* COMMON */
+      section {
+        padding: 90px 7%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-heading span {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .section-heading h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(30px, 4vw, 43px);
+        color: var(--navy);
+        margin: 12px 0;
+      }
+
+      .section-heading p {
+        max-width: 650px;
+        margin: auto;
+        color: #777;
+        line-height: 1.7;
+      }
+
+      /* DESTINATIONS */
+      .destinations {
+        padding-top: 105px;
+        background: var(--cream);
+      }
+
+      .destination-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+
+      .destination-card {
+        height: 340px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .destination-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+
+      .destination-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .destination-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.78));
+      }
+
+      .destination-info {
+        position: absolute;
+        bottom: 25px;
+        left: 22px;
+        z-index: 2;
+        color: white;
+      }
+
+      .destination-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 27px;
+      }
+
+      .destination-info p {
+        font-size: 13px;
+        margin-top: 5px;
+      }
+
+      /* ABOUT */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+      }
+
+      .about-images {
+        position: relative;
+        padding: 0 35px 35px 0;
+      }
+
+      .about-main {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        border-radius: 5px;
+      }
+
+      .about-small {
+        width: 210px;
+        height: 180px;
+        object-fit: cover;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        border: 8px solid white;
+        border-radius: 5px;
+      }
+
+      .about-content .small-title {
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+
+      .about-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 43px;
+        color: var(--navy);
+        margin: 15px 0;
+      }
+
+      .about-content p {
+        color: #777;
+        line-height: 1.9;
+        margin-bottom: 18px;
+      }
+
+      .about-points {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 25px 0;
+      }
+
+      .about-points div {
+        font-weight: 700;
+        color: var(--navy);
+        font-size: 14px;
+      }
+
+      .about-points span {
+        color: var(--gold);
+        margin-right: 7px;
+      }
+
+      /* PACKAGES */
+      .packages {
+        background: var(--cream);
+      }
+
+      .package-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .package-card {
+        background: white;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.07);
+        transition: 0.3s;
+      }
+
+      .package-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .package-image {
+        height: 230px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .package-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .package-card:hover .package-image img {
+        transform: scale(1.08);
+      }
+
+      .package-label {
+        position: absolute;
+        top: 17px;
+        left: 17px;
+        background: var(--gold);
+        color: white;
+        padding: 8px 13px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .package-details {
+        padding: 23px;
+      }
+
+      .package-details h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--navy);
+        font-size: 23px;
+        margin-bottom: 10px;
+      }
+
+      .package-details p {
+        color: #777;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 17px;
+      }
+
+      .package-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #eee;
+        padding-top: 16px;
+      }
+
+      .package-bottom span {
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .package-bottom a {
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      /* WHY US */
+      .why-us {
+        background: var(--navy);
+        color: white;
+      }
+
+      .why-us .section-heading h2 {
+        color: white;
+      }
+
+      .why-us .section-heading p {
+        color: #c4ccda;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+      }
+
+      .feature {
+        text-align: center;
+        padding: 25px 15px;
+      }
+
+      .feature-icon {
+        width: 65px;
+        height: 65px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+        font-size: 27px;
+        color: var(--light-gold);
+      }
+
+      .feature h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        margin-bottom: 12px;
+      }
+
+      .feature p {
+        color: #c4ccda;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* GALLERY */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        grid-template-rows: 220px 220px;
+        gap: 14px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+        transition: 0.4s;
+      }
+
+      .gallery-grid img:hover {
+        filter: brightness(0.8);
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: span 2;
+      }
+
+      /* CTA */
+      .cta {
+        text-align: center;
+        color: white;
+        background:
+          linear-gradient(rgba(5, 22, 48, 0.82), rgba(5, 22, 48, 0.82)),
+          url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
+            center/cover;
+        padding: 100px 7%;
+      }
+
+      .cta h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(32px, 5vw, 48px);
+        margin-bottom: 15px;
+      }
+
+      .cta p {
+        color: #eee;
+        margin-bottom: 27px;
+      }
+
+      /* CONTACT */
+      .contact {
+        background: var(--cream);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 45px;
+        align-items: start;
+      }
+
+      .contact-info h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--navy);
+        font-size: 30px;
+        margin-bottom: 15px;
+      }
+
+      .contact-info p {
+        color: #777;
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .contact-item {
+        margin: 18px 0;
+        line-height: 1.7;
+      }
+
+      .contact-item strong {
+        color: var(--navy);
+        display: block;
+      }
+
+      .contact-form {
+        background: white;
+        padding: 30px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        border-radius: 5px;
+      }
+
+      .contact-form h3 {
+        color: var(--navy);
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        margin-bottom: 20px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        width: 100%;
+        border: 1px solid #ddd;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 3px;
+        outline: none;
+        background: white;
+      }
+
+      .contact-form input:focus,
+      .contact-form select:focus,
+      .contact-form textarea:focus {
+        border-color: var(--gold);
+      }
+
+      .contact-form textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .contact-form button {
+        width: 100%;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #04152d;
+        color: white;
+        padding: 60px 7% 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 35px;
+        padding-bottom: 40px;
+      }
+
+      .footer-logo {
+        width: 175px;
+        height: 90px;
+        object-fit: contain;
+        background: white;
+        border-radius: 4px;
+        padding: 5px;
+        margin-bottom: 17px;
+      }
+
+      .footer-about p {
+        color: #bac4d4;
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 280px;
+      }
+
+      .footer-col h3 {
+        color: var(--light-gold);
+        margin-bottom: 20px;
+        font-family: "Playfair Display", serif;
+      }
+
+      .footer-col a {
+        display: block;
+        color: #bac4d4;
+        margin: 12px 0;
+        font-size: 13px;
+      }
+
+      .footer-col a:hover {
+        color: var(--light-gold);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid #263c5b;
+        padding-top: 20px;
+        text-align: center;
+        color: #aab6c8;
+        font-size: 12px;
+      }
+
+      /* WHATSAPP */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 999;
+        background: #25d366;
+        color: white;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1000px) {
+        nav {
+          gap: 14px;
+        }
+
+        nav a {
+          font-size: 12px;
+        }
+
+        .destination-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .package-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .search-box {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .search-box button {
+          width: 100%;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .topbar {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .topbar span:last-child {
+          display: none;
+        }
+
+        header {
+          height: 75px;
+          padding: 8px 5%;
+        }
+
+        .logo {
+          width: 140px;
+          height: 60px;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        nav {
+          display: none;
+          position: absolute;
+          top: 75px;
+          left: 0;
+          right: 0;
+          background: white;
+          padding: 20px 7%;
+          flex-direction: column;
+          align-items: flex-start;
+          box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav.active {
+          display: flex;
+        }
+
+        nav a {
+          font-size: 15px;
+          width: 100%;
+          padding: 7px 0;
+        }
+
+        .hero {
+          min-height: 570px;
+          padding: 70px 7%;
+        }
+
+        .hero p {
+          font-size: 15px;
+        }
+
+        .outline-btn {
+          margin: 12px 0 0;
+        }
+
+        .search-section {
+          margin-top: -30px;
+          padding: 0 5%;
+        }
+
+        .search-box {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        section {
+          padding: 65px 6%;
+        }
+
+        .destination-grid,
+        .package-grid,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .destination-card {
+          height: 300px;
+        }
+
+        .about-images {
+          padding-right: 20px;
+        }
+
+        .about-main {
+          height: 350px;
+        }
+
+        .about-content h2 {
+          font-size: 35px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 180px 180px 180px;
+        }
+
+        .gallery-grid img:first-child {
+          grid-row: auto;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 25px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .features-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <span>✈ Your Journey, Our Passion</span>
+      <span>Travel Beyond Expectations | DESTO VACATIONS</span>
+    </div>
+
+    <header>
+      <a href="#home">
+        <img
+          src="images/DSETO VACATIONS.jpeg"
+          alt="Desto Vacations "
+          class="logo"
+        />
+      </a>
+
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#destinations" onclick="closeMenu()">Destinations</a>
+        <a href="#about" onclick="closeMenu()">About Us</a>
+        <a href="#packages" onclick="closeMenu()">Packages</a>
+        <a href="#gallery" onclick="closeMenu()">Gallery</a>
+        <a href="#contact" class="nav-btn" onclick="closeMenu()">Contact Us</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-tag">WELCOME TO DESTO VACATIONS</div>
+        <h1>Discover The World.<br /><span>Experience More.</span></h1>
+        <p>
+          From beautiful beaches to breathtaking mountains, let us make your
+          dream holiday unforgettable. Explore amazing destinations with Desto
+          Vacations.
+        </p>
+        <a href="#packages" class="primary-btn">EXPLORE PACKAGES →</a>
+        <a href="#contact" class="outline-btn">PLAN YOUR TRIP</a>
+      </div>
+    </section>
+
+    <!-- TRIP SEARCH -->
+    <div class="search-section">
+      <form class="search-box" onsubmit="searchTrip(event)">
+        <div class="search-field">
+          <label>DESTINATION</label>
+          <select id="searchDestination" required>
+            <option value="">Choose Destination</option>
+            <option>Goa</option>
+            <option>Thailand</option>
+            <option>Bali</option>
+            <option>Dubai</option>
+            <option>Manali</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label>TRAVEL DATE</label>
+          <input type="date" id="searchDate" required />
+        </div>
+
+        <div class="search-field">
+          <label>TRAVELLERS</label>
+          <select id="travellers" required>
+            <option value="">Select Travellers</option>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3-5 People</option>
+            <option>6-10 People</option>
+            <option>More than 10</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label>TRIP TYPE</label>
+          <select id="tripType">
+            <option>Family Trip</option>
+            <option>Honeymoon</option>
+            <option>Friends Trip</option>
+            <option>Adventure</option>
+            <option>Corporate Trip</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" type="submit">SEARCH TRIPS</button>
+      </form>
+    </div>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations" id="destinations">
+      <div class="section-heading">
+        <span>EXPLORE THE WORLD</span>
+        <h2>Popular Destinations</h2>
+        <p>
+          Discover beautiful places and create memories that last a lifetime.
+        </p>
+      </div>
+
+      <div class="destination-grid">
+        <a href="#packages" class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85"
+            alt="Goa beach"
+          />
+          <div class="destination-info">
+            <h3>Goa</h3>
+            <p>Beaches • Nightlife • Relaxation</p>
+          </div>
+        </a>
+
+        <a href="#packages" class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=85"
+            alt="Thailand tropical island"
+          />
+          <div class="destination-info">
+            <h3>Thailand</h3>
+            <p>Islands • Culture • Adventure</p>
+          </div>
+        </a>
+
+        <a href="#packages" class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+            alt="Bali temple"
+          />
+          <div class="destination-info">
+            <h3>Bali</h3>
+            <p>Nature • Temples • Luxury</p>
+          </div>
+        </a>
+
+        <a href="#packages" class="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"
+            alt="Dubai skyline"
+          />
+          <div class="destination-info">
+            <h3>Dubai</h3>
+            <p>Luxury • Shopping • Experiences</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-images">
+          <img
+            class="about-main"
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85"
+            alt="Beautiful mountain lake travel destination"
+          />
+
+          <img
+            class="about-small"
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=85"
+            alt="Beautiful travel landscape"
+          />
+        </div>
+
+        <div class="about-content">
+          <div class="small-title">ABOUT DESTO VACATIONS</div>
+          <h2>Making Every Journey Special</h2>
+
+          <p>
+            Welcome to Desto Vacations, your travel partner for unforgettable
+            experiences. We believe every journey should be comfortable,
+            memorable and full of beautiful moments.
+          </p>
+
+          <p>
+            Whether you are planning a romantic honeymoon, a family holiday, a
+            friends trip or an exciting adventure, we help you plan a journey
+            that matches your dreams.
+          </p>
+
+          <div class="about-points">
+            <div><span>✦</span> Customized Holidays</div>
+            <div><span>✦</span> Travel Assistance</div>
+            <div><span>✦</span> Hotel & Transfers</div>
+            <div><span>✦</span> Memorable Experiences</div>
+          </div>
+
+          <a href="#contact" class="primary-btn">KNOW MORE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages" id="packages">
+      <div class="section-heading">
+        <span>FIND YOUR NEXT ADVENTURE</span>
+        <h2>Featured Holiday Packages</h2>
+        <p>Choose your dream destination and let us take care of the rest.</p>
+      </div>
+
+      <div class="package-grid">
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85"
+              alt="Goa holiday"
+            />
+            <span class="package-label">BEACH HOLIDAY</span>
+          </div>
+          <div class="package-details">
+            <h3>Goa Getaway</h3>
+            <p>
+              Enjoy beautiful beaches, exciting nightlife, sightseeing and
+              relaxing stays in Goa.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Goa Getaway')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=85"
+              alt="Thailand holiday"
+            />
+            <span class="package-label">INTERNATIONAL</span>
+          </div>
+          <div class="package-details">
+            <h3>Thailand Escape</h3>
+            <p>
+              Explore tropical islands, beautiful beaches, city experiences and
+              Thai culture.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Thailand Escape')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"
+              alt="Dubai holiday"
+            />
+            <span class="package-label">LUXURY HOLIDAY</span>
+          </div>
+          <div class="package-details">
+            <h3>Dubai Experience</h3>
+            <p>
+              Discover iconic skyscrapers, desert safari, shopping and luxury
+              experiences.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Dubai Experience')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+              alt="Bali holiday"
+            />
+            <span class="package-label">ROMANTIC ESCAPE</span>
+          </div>
+          <div class="package-details">
+            <h3>Bali Paradise</h3>
+            <p>
+              Experience beautiful beaches, lush greenery, temples and romantic
+              stays.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Bali Paradise')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85"
+              alt="Manali mountains"
+            />
+            <span class="package-label">MOUNTAIN ESCAPE</span>
+          </div>
+          <div class="package-details">
+            <h3>Manali Retreat</h3>
+            <p>
+              Enjoy mountain views, snow experiences, scenic drives and peaceful
+              stays.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Manali Retreat')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-image">
+            <img
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"
+              alt="Mountain adventure"
+            />
+            <span class="package-label">ADVENTURE</span>
+          </div>
+          <div class="package-details">
+            <h3>Adventure Holidays</h3>
+            <p>
+              Explore thrilling destinations, outdoor activities and
+              unforgettable adventures.
+            </p>
+            <div class="package-bottom">
+              <span>Customised Package</span>
+              <a href="#contact" onclick="choosePackage('Adventure Holidays')"
+                >ENQUIRE →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-us">
+      <div class="section-heading">
+        <span>WHY DESTO VACATIONS</span>
+        <h2>Travel With Confidence</h2>
+        <p>
+          We make your holiday planning easier, smoother and more enjoyable.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">✈</div>
+          <h3>Personalised Trips</h3>
+          <p>
+            Holiday plans designed around your travel preferences and needs.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">♧</div>
+          <h3>Handpicked Stays</h3>
+          <p>Comfortable accommodation options for a relaxing holiday.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">◎</div>
+          <h3>Travel Support</h3>
+          <p>Assistance to help make your travel experience smooth.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">♡</div>
+          <h3>Memorable Moments</h3>
+          <p>Thoughtfully planned holidays filled with special experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-heading">
+        <span>TRAVEL INSPIRATION</span>
+        <h2>Explore Our Travel Gallery</h2>
+        <p>A glimpse of the beautiful places waiting for you.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
+          alt="Tropical beach"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=85"
+          alt="Travel landscape"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=85"
+          alt="Ocean waves"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85"
+          alt="Mountain lake"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=85"
+          alt="Travel adventure"
+        />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Your Dream Holiday Starts Here</h2>
+      <p>Tell us where you want to go. We'll help you plan the journey.</p>
+      <a href="#contact" class="primary-btn">PLAN YOUR HOLIDAY →</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="section-heading">
+        <span>GET IN TOUCH</span>
+        <h2>Let's Plan Your Next Trip</h2>
+        <p>
+          Share your travel requirements and our team can help you plan your
+          holiday.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Desto Vacations</h3>
+          <p>
+            Have a destination in mind? Get in touch with us for customised
+            holiday packages and travel enquiries.
+          </p>
+
+          <div class="contact-item">
+            <strong>✉ Email</strong>
+            Add your business email here
+          </div>
+
+          <div class="contact-item">
+            <strong>☎ Phone / WhatsApp</strong>
+            Contact us for travel enquiries
+          </div>
+
+          <div class="contact-item">
+            <strong>◎ Instagram</strong>
+            <a
+              href="https://l.instagram.com/?u=https%3A%2F%2Fdestovacations.com%2F&e=AUDRtbVzDNnvJkFjdRs7qSLwIdCReagiWDAfVC3Q5KEdB9K_Hmmcky19DujuMewx66vp3YWgyoY44mS77SrG-wMLbNw5gLuy4lrcccysHDHX20Zt2ZILtIJQTF0MYACVrBLk0Du-9Dq-qbNrYccLW5HV2T-OmfHJ0zwpdw"
+              target="_blank"
+            >
+              Visit our Instagram link
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="sendEnquiry(event)">
+          <h3>Send Your Enquiry</h3>
+
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="tel" id="phone" placeholder="Phone Number" required />
+          </div>
+
+          <div class="form-row">
+            <input type="email" id="email" placeholder="Email Address" />
+            <select id="contactDestination" required>
+              <option value="">Select Destination</option>
+              <option>Goa</option>
+              <option>Thailand</option>
+              <option>Bali</option>
+              <option>Dubai</option>
+              <option>Manali</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <input type="date" id="contactDate" />
+            <select id="contactPeople">
+              <option value="">Number of Travellers</option>
+              <option>1 Person</option>
+              <option>2 People</option>
+              <option>3-5 People</option>
+              <option>6-10 People</option>
+              <option>More than 10</option>
+            </select>
+          </div>
+
+          <textarea
+            id="message"
+            placeholder="Tell us about your travel plans..."
+          ></textarea>
+
+          <button class="primary-btn" type="submit">
+            SEND ENQUIRY ON WHATSAPP →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <img src="logo.jpg" alt="Desto Vacations Logo" class="footer-logo" />
+          <p>
+            Explore the world with Desto Vacations. Discover beautiful
+            destinations, personalised holidays and unforgettable travel
+            experiences.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#packages">Holiday Packages</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Destinations</h3>
+          <a href="#packages">Goa</a>
+          <a href="#packages">Thailand</a>
+          <a href="#packages">Bali</a>
+          <a href="#packages">Dubai</a>
+          <a href="#packages">Manali</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect With Us</h3>
+          <a
+            href="https://l.instagram.com/?u=https%3A%2F%2Fdestovacations.com%2F&e=AUDRtbVzDNnvJkFjdRs7qSLwIdCReagiWDAfVC3Q5KEdB9K_Hmmcky19DujuMewx66vp3YWgyoY44mS77SrG-wMLbNw5gLuy4lrcccysHDHX20Zt2ZILtIJQTF0MYACVrBLk0Du-9Dq-qbNrYccLW5HV2T-OmfHJ0zwpdw"
+            target="_blank"
+            >Instagram</a
+          >
+          <a href="#contact">Enquiry</a>
+          <a href="#contact">Travel Assistance</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 DESTO VACATIONS. All Rights Reserved.
+      </div>
+    </footer>
+
+    <a
+      class="whatsapp-float"
+      href="#"
+      onclick="
+        openWhatsApp(
+          event,
+          'Hello Desto Vacations! I want to enquire about a holiday package.',
+        )
+      "
+      aria-label="WhatsApp"
+    >
+      ☎
+    </a>
+
+    <script>
+      /*
+  IMPORTANT:
+  Replace this placeholder with your WhatsApp business number.
+  Format: country code + 10 digit number, without + or spaces.
+  Example format for India: 91XXXXXXXXXX
+*/
+      const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+      function toggleMenu() {
+        document.getElementById("navigation").classList.toggle("active");
+      }
+
+      function closeMenu() {
+        document.getElementById("navigation").classList.remove("active");
+      }
+
+      function openWhatsApp(event, message) {
+        if (event) event.preventDefault();
+
+        if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
+          alert(
+            "Please add your Desto Vacations WhatsApp number in the website code first.",
+          );
+          return;
+        }
+
+        const url =
+          "https://wa.me/" +
+          WHATSAPP_NUMBER +
+          "?text=" +
+          encodeURIComponent(message);
+
+        window.open(url, "_blank");
+      }
+
+      function searchTrip(event) {
+        event.preventDefault();
+
+        const destination = document.getElementById("searchDestination").value;
+        const date = document.getElementById("searchDate").value;
+        const people = document.getElementById("travellers").value;
+        const type = document.getElementById("tripType").value;
+
+        const message =
+          "Hello Desto Vacations! I want to enquire about a trip." +
+          "\nDestination: " +
+          destination +
+          "\nTravel Date: " +
+          date +
+          "\nTravellers: " +
+          people +
+          "\nTrip Type: " +
+          type;
+
+        openWhatsApp(null, message);
+      }
+
+      function choosePackage(packageName) {
+        document.getElementById("contactDestination").value =
+          packageName.includes("Goa")
+            ? "Goa"
+            : packageName.includes("Thailand")
+              ? "Thailand"
+              : packageName.includes("Dubai")
+                ? "Dubai"
+                : packageName.includes("Bali")
+                  ? "Bali"
+                  : packageName.includes("Manali")
+                    ? "Manali"
+                    : "Other";
+
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function sendEnquiry(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const destination = document.getElementById("contactDestination").value;
+        const date = document.getElementById("contactDate").value;
+        const people = document.getElementById("contactPeople").value;
+        const message = document.getElementById("message").value.trim();
+
+        const enquiry =
+          "Hello Desto Vacations! I want to enquire about a holiday package." +
+          "\nName: " +
+          name +
+          "\nPhone: " +
+          phone +
+          "\nEmail: " +
+          (email || "Not provided") +
+          "\nDestination: " +
+          destination +
+          "\nTravel Date: " +
+          (date || "Not decided") +
+          "\nTravellers: " +
+          (people || "Not specified") +
+          "\nMessage: " +
+          (message || "No additional details");
+
+        openWhatsApp(null, enquiry);
+      }
+    </script>
+  </body>
+</html>
